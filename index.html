@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Sense Reporting System</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Leaflet CSS for Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">CivicSense</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#report">Report Issue</a></li>
+        <li><a href="#track">Track Status</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="btn-login">Login</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h1>Empowering Citizens. Smarter Cities.</h1>
+    <p>Report issues in your city, track their resolution, and make your community better.</p>
+    <button class="btn-primary" onclick="scrollToReport()">Report an Issue Now</button>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature-card">📍 Location-based Reporting</div>
+    <div class="feature-card">🤝 Crowdsourced Verification</div>
+    <div class="feature-card">🗂️ Smart Authority Routing</div>
+    <div class="feature-card">🔔 Real-time Notifications</div>
+  </section>
+
+  <!-- Report Issue -->
+  <section id="report" class="report">
+    <h2>Report an Issue</h2>
+    <form id="reportForm">
+      <label>Upload Photo/Video</label>
+      <input type="file" accept="image/*,video/*">
+
+      <label>Category</label>
+      <select>
+        <option>Garbage</option>
+        <option>Pothole</option>
+        <option>Electricity</option>
+        <option>Water</option>
+        <option>Traffic</option>
+        <option>Other</option>
+      </select>
+
+      <label>Description</label>
+      <textarea placeholder="Describe the issue..."></textarea>
+
+      <label>Location</label>
+      <input type="text" placeholder="Auto-detected or enter manually">
+
+      <button type="submit" class="btn-primary">Submit Report</button>
+    </form>
+
+    <!-- Map Integration -->
+    <div id="map"></div>
+  </section>
+
+  <!-- Track Status -->
+  <section id="track" class="track">
+    <h2>Track Issue Status</h2>
+    <input type="text" id="issueId" placeholder="Enter Issue ID">
+    <button class="btn-primary" onclick="trackIssue()">Track</button>
+    <div id="statusResult"></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>This system empowers citizens to report civic issues and helps authorities resolve them efficiently. Transparency, accountability, and collaboration make cities smarter.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea placeholder="Message..."></textarea>
+      <button class="btn-primary">Send</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 CivicSense | Smart India Hackathon</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
